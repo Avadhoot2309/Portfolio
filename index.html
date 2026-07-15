@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="Avadhoot Gurav - Frontend Developer and UI/UX Designer creating modern interactive websites, and premium digital experiences.">
+
+    <meta name="keywords"
+        content="Avadhoot Gurav, Frontend Developer, Backend Developer, JavaScript Developer, UI UX Designer, Web Developer, Portfolio">
+
+    <meta name="author" content="Avadhoot Gurav">
+
+    <title>Avadhoot Gurav | Portfolio</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Allura&family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@200;300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="light-theme">
+    <!-- Premium Custom Cursor -->
+    <div class="cursor-outline" id="cursor-outline"></div>
+
+    <!-- Navigation Header -->
+    <header class="main-header glass-panel hero-animate-header">
+        <div class="logo">
+            <a href="#home" class="logo-link">AG Studio</a>
+        </div>
+        <nav class="nav-menu" id="nav-menu">
+            <ul class="nav-list">
+                <li><a href="#home" class="nav-item active">Home</a></li>
+                <li><a href="#about" class="nav-item">About</a></li>
+                <li><a href="#timeline" class="nav-item">Timeline</a></li>
+                <li><a href="#skills" class="nav-item">Skills</a></li>
+                <li><a href="#projects" class="nav-item">Projects</a></li>
+                <li><a href="#credentials" class="nav-item">Achievements</a></li>
+                <li><a href="#testimonials" class="nav-item">Testimonials</a></li>
+                <li><a href="#contact" class="nav-item">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="header-actions">
+            <a href="#contact" class="btn btn-primary-glass">Let's Talk <i class="fa-solid fa-arrow-right"></i></a>
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero-section full-screen">
+
+            <!-- Right side: Video -->
+            <div class="hero-panel-right-video hero-animate-video">
+                <div class="video-wrapper">
+                    <video autoplay muted playsinline preload="none" id="hero-video" class="hero-video">
+                        <source src="Looping video.mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+
+            <div class="hero-container" id="hero-card">
+
+                <!-- Left side: Summary content -->
+                <div class="hero-panel-left">
+
+                    <div class="line-reveal" style="--delay: 0.3s">
+                        <span class="line-reveal-content script-greeting">Hello, I'm</span>
+                    </div>
+
+                    <div class="line-reveal" style="--delay: 0.45s">
+                        <h1 class="line-reveal-content hero-name">AVADHOOT</h1>
+                    </div>
+                    <div class="line-reveal" style="--delay: 0.6s">
+                        <h1 class="line-reveal-content hero-name accent-text" aria-hidden="true">GURAV</h1>
+                    </div>
+
+                    <div class="line-reveal" style="--delay: 0.8s">
+                        <h2 class="line-reveal-content hero-subtitle">Software Engineer</h2>
+                    </div>
+
+                    <div class="line-reveal" style="--delay: 0.95s">
+                        <p class="line-reveal-content hero-desc">
+                            I design and develop modern, scalable software that delivers exceptional user experiences,
+                            transforming ideas into reliable digital solutions through innovation and continuous learning.
+                        </p>
+                    </div>
+
+                    <div class="hero-cta-group hero-animate-cta">
+                        <a href="#contact" class="btn btn-primary-glass" id="hero-hire-btn">
+                            <i class="fa-solid fa-handshake"></i> Hire Me
+                        </a>
+                        <a href="#" class="btn btn-secondary-glass" id="hero-resume-btn">
+                            <i class="fa-solid fa-file-arrow-down"></i> Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- About & Professional Summary Section -->
+        <section id="about" class="about-section section-padding">
+            <div class="section-container">
+                <div class="section-header reveal-text">
+                    <span class="section-sub">WHO IS AVADHOOT?</span>
+                    <h2 class="section-title">Professional Summary</h2>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-content glass-panel reveal">
+                        <h3 class="about-lead">Building innovative software solutions with curiosity, precision, and
+                            purpose.</h3>
+                        <p class="about-text">
+                            I am a Computer Science student and aspiring Software Engineer passionate
+                            about building technology that solves real-world problems. I enjoy turning ideas into
+                            reliable, scalable, and efficient software while continuously expanding my knowledge of
+                            modern development practices.
+                        </p>
+                        <p class="about-text">
+                            Through academic projects, hackathons, and self-driven learning, I have developed strong
+                            problem-solving skills and a solid foundation in software development. I believe great
+                            software is built through clean engineering, continuous learning, and attention to detail,
+                            and I strive to create solutions that are both impactful and user-focused.
+                        </p>
+                        <div class="about-cta-group">
+                            <a href="#projects" class="btn btn-primary-glass">Explore Work</a>
+                            <a href="#contact" class="btn btn-secondary-glass">Hire Me</a>
+                        </div>
+                    </div>
+
+                    <div class="about-details glass-panel reveal">
+                        <h3 class="details-title">My Philosophy</h3>
+                        <div class="philosophy-list">
+                            <div class="philosophy-item">
+                                <div class="phi-num">01</div>
+                                <div class="phi-content">
+                                    <h4>Build for Business Impact</h4>
+                                    <p>I believe software should solve real business problems by improving efficiency,
+                                        automating workflows, and creating measurable value.</p>
+                                </div>
+                            </div>
+                            <div class="philosophy-item">
+                                <div class="phi-num">02</div>
+                                <div class="phi-content">
+                                    <h4>Engineer for Scale</h4>
+                                    <p>Every application should be designed with performance, scalability, and
+                                        maintainability in mind, ensuring it grows with user and business needs.</p>
+                                </div>
+                            </div>
+                            <div class="philosophy-item">
+                                <div class="phi-num">03</div>
+                                <div class="phi-content">
+                                    <h4>Deliver with Quality</h4>
+                                    <p>Writing clean, reliable, and secure code is essential to building software that
+                                        teams can trust and users can depend on.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience & Education Timeline Section -->
+        <section id="timeline" class="timeline-section section-padding">
+            <div class="section-container">
+                <div class="section-header reveal-text">
+                    <span class="section-sub">JOURNEY SO FAR</span>
+                    <h2 class="section-title">Experience &amp; Education</h2>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="timeline-columns">
+                    <!-- Column 1: Experience -->
+                    <div class="timeline-col glass-panel reveal">
+                        <h3 class="col-title"><i class="fa-solid fa-briefcase col-icon"></i> Work Experience</h3>
+                        <div class="timeline-tree">
+                            <div class="timeline-item">
+                                <div class="time-badge">2024 - Present</div>
+                                <h4 class="time-title">NexiTrove Co-Founder</h4>
+                                <h5 class="time-org">Yashwantrao Chavan Polytechnic, Ichalkaranji</h5>
+                                <p class="time-desc">Lead design directions for premium luxury websites. Restructured
+                                    information architecture, styled glassmorphism patterns, and established component
+                                    libraries.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time-badge">2025</div>
+                                <h4 class="time-title">Ethical Hacking Intern (Remote)</h4>
+                                <h5 class="time-org">Human Initials, Delhi</h5>
+                                <p class="time-desc">Collaborated on building a Web3 crypto dashboard. Developed
+                                    responsive charts, styled glass visual overlays, and minimized CSS bundle size by
+                                    30%.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time-badge">2025 - 2026</div>
+                                <h4 class="time-title">Cloud Team Lead</h4>
+                                <h5 class="time-org">Google Developer Group On Campus, Vishwakaram University</h5>
+                                <p class="time-desc">Designed interactive landing pages, styled micro-interactions, and
+                                    managed digital assets across standard client campaigns.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: Education -->
+                    <div class="timeline-col glass-panel reveal">
+                        <h3 class="col-title"><i class="fa-solid fa-graduation-cap col-icon"></i> Education &amp; Certs
+                        </h3>
+                        <div class="timeline-tree">
+                            <div class="timeline-item">
+                                <div class="time-badge">2022 - 2025</div>
+                                <h4 class="time-title">Diploma in Computer Science and Engineer</h4>
+                                <h5 class="time-org">Yashwantrao Chavan Polytechnic, Ichalkaranji</h5>
+                                <p class="time-desc">Majored in Digital Interface Design, Cognitive Ergonomics, and
+                                    Front-end Architecture. Graduated with Honors.</p>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="time-badge">2025 - 2028</div>
+                                <h4 class="time-title">B - Tech in Computer Science and Technology</h4>
+                                <h5 class="time-org">Vishwakaram University, Pune</h5>
+                                <p class="time-desc">Completed advanced tracks in Information Architecture, Cognitive UI
+                                    Patterns, and UX Research.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills & Tech Stack Section -->
+        <section id="skills" class="skills-section section-padding">
+            <div class="section-container">
+                <div class="section-header reveal-text">
+                    <span class="section-sub">CAPABILITIES</span>
+                    <h2 class="section-title">Skills &amp; Tech Stack</h2>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="skills-grid">
+                    <!-- Left Panel: Core Skill Progress Circles -->
+                    <div class="skills-progress-panel glass-panel reveal">
+                        <h3 class="panel-subtitle">Core Proficiencies</h3>
+                        <div class="circles-container">
+                            <div class="circle-card">
+                                <div class="circle-box">
+                                    <svg class="progress-svg" width="120" height="120">
+                                        <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
+                                        <circle class="bar-circle" cx="60" cy="60" r="50" data-percent="95"></circle>
+                                    </svg>
+                                    <div class="circle-number">95%</div>
+                                </div>
+                                <div class="circle-label">React / Java Script</div>
+                            </div>
+
+                            <div class="circle-card">
+                                <div class="circle-box">
+                                    <svg class="progress-svg" width="120" height="120">
+                                        <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
+                                        <circle class="bar-circle" cx="60" cy="60" r="50" data-percent="90"></circle>
+                                    </svg>
+                                    <div class="circle-number">90%</div>
+                                </div>
+                                <div class="circle-label">Node.js / Express</div>
+                            </div>
+
+                            <div class="circle-card">
+                                <div class="circle-box">
+                                    <svg class="progress-svg" width="120" height="120">
+                                        <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
+                                        <circle class="bar-circle" cx="60" cy="60" r="50" data-percent="85"></circle>
+                                    </svg>
+                                    <div class="circle-number">85%</div>
+                                </div>
+                                <div class="circle-label">C++ / DSA</div>
+                            </div>
+
+                            <div class="circle-card">
+                                <div class="circle-box">
+                                    <svg class="progress-svg" width="120" height="120">
+                                        <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
+                                        <circle class="bar-circle" cx="60" cy="60" r="50" data-percent="80"></circle>
+                                    </svg>
+                                    <div class="circle-number">80%</div>
+                                </div>
+                                <div class="circle-label">Pyhton / ML</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Panel: Interactive Tech Stack Grid -->
+                    <div class="tech-stack-panel glass-panel reveal">
+                        <h3 class="panel-subtitle">Tools &amp; Tech</h3>
+                        <p class="tech-prompt">Hover over a tool icon to explore details.</p>
+
+                        <div class="tech-grid">
+                            <div class="tech-icon-card" data-name="HTML5"
+                                data-desc="Building semantic, accessible, screen-reader friendly and SEO-compliant page skeletons.">
+                                <i class="fa-brands fa-html5 html-icon"></i>
+                                <span>HTML5</span>
+                            </div>
+                            <div class="tech-icon-card" data-name="CSS3 / Vanilla CSS"
+                                data-desc="Crafting pixel-perfect designs, advanced transitions, glassmorphic styling, and flexbox/grid containers.">
+                                <i class="fa-brands fa-css3-alt css-icon"></i>
+                                <span>CSS3</span>
+                            </div>
+                            <div class="tech-icon-card" data-name="JavaScript"
+                                data-desc="Adding dynamic interaction, layout calculation, scroll hooks, event handlers, and API integrations.">
+                                <i class="fa-brands fa-js js-icon"></i>
+                                <span>JavaScript</span>
+                            </div>
+                            <div class="tech-icon-card" data-name="React"
+                                data-desc="Developing highly-scalable client portals, reusable component modules, and clean state-driven dashboards.">
+                                <i class="fa-brands fa-react react-icon"></i>
+                                <span>React</span>
+                            </div>
+                            <div class="tech-icon-card" data-name="MongoDB"
+                                data-desc="NoSQL document database for scalable, flexible, and high-performance applications.">
+                                <i class="devicon-mongodb-plain colored"></i>
+                                <span>MongoDB</span>
+                            </div>
+                            <div class="tech-icon-card" data-name="Python"
+                                data-desc="Developing efficient, scalable applications with clean, readable code, automation, and problem-solving.">
+                                <i class="fa-brands fa-python python-icon"></i>
+                                <span>Python</span>
+                            </div>
+                            <div class="tech-icon-card" data-name="Git"
+                                data-desc="Version control operations, repository structures, branching strategies, and collaboration on open source code.">
+                                <i class="fa-brands fa-git-alt git-icon"></i>
+                                <span>Git</span>
+                            </div>
+                            <link rel="stylesheet"
+                                href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
+                            <div class="tech-icon-card" data-name="Firebase"
+                                data-desc="Backend-as-a-Service for authentication, Firestore, Realtime Database, Cloud Storage, Hosting, Analytics, and Cloud Functions.">
+                                <i class="devicon-firebase-plain colored"></i>
+                                <span>Firebase</span>
+                            </div>
+                        </div>
+
+                        <!-- Central Detailed Display (populated by JS) -->
+                        <div class="tech-details-box" id="tech-details-box">
+                            <h4 id="tech-name">Select a tech tool</h4>
+                            <p id="tech-description">Hover/tap any tool in the grid above to read how I apply it in my
+                                active engineering pipeline.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section id="projects" class="projects-section section-padding">
+            <div class="section-container">
+                <div class="section-header reveal-text">
+                    <span class="section-sub">MY PORTFOLIO</span>
+                    <h2 class="section-title">Featured Projects</h2>
+                    <div class="header-line"></div>
+                </div>
+
+                <div class="projects-grid">
+
+                    <!-- Project 1 -->
+                    <div class="project-card glass-panel reveal" data-project-id="1">
+
+                        <div class="project-img-wrapper">
+
+                            <div class="project-fallback-img gradient-green">
+
+                                <span class="project-title-large">GB</span>
+
+                                <div class="glass-device-mockup">
+                                    <div class="mockup-header"></div>
+                                    <div class="mockup-content"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="project-tag">Sustainability</div>
+
+                        </div>
+
+                        <div class="project-info">
+
+                            <h3 class="project-title">GreenBite</h3>
+
+                            <p class="project-desc">
+                                A smart food waste management platform that helps users track food expiry dates,
+                                receive timely notifications, discover recipes using available ingredients,
+                                and locate nearby food donation centers to reduce waste and support communities.
+                            </p>
+
+                            <a href="https://github.com/avadhoot2309/greenBite_update14march" target="_blank"
+                                class="btn-project-view">
+                                View on GitHub
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+                    <!-- Project 2 -->
+                    <div class="project-card glass-panel reveal" data-project-id="2">
+
+                        <div class="project-img-wrapper">
+
+                            <div class="project-fallback-img gradient-blue">
+
+                                <span class="project-title-large">PBL</span>
+
+                                <div class="glass-device-mockup">
+                                    <div class="mockup-header"></div>
+                                    <div class="mockup-content-grid">
+                                        <div class="grid-cell"></div>
+                                        <div class="grid-cell"></div>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <div class="project-tag">Machine Learning</div>
+
+                        </div>
+
+                        <div class="project-info">
+
+                            <h3 class="project-title">Diabetes Prediction System</h3>
+
+                            <p class="project-desc">
+                                Machine learning application that predicts whether a person
+                                is diabetic using medical parameters and predictive analytics.
+                            </p>
+
+                            <a href="https://github.com/avadhoot2309/PBL-Diabetes-Prediction" target="_blank"
+                                class="btn-project-view">
+                                View on GitHub
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Project 3 -->
+                    <div class="project-card glass-panel reveal" data-project-id="3">
+
+                        <div class="project-img-wrapper">
+
+                            <div class="project-fallback-img gradient-red">
+
+                                <span class="project-title-large">3D</span>
+
+                                <div class="glass-device-mockup circular-layout">
+                                    <div class="circle-element"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="project-tag">Game Development</div>
+
+                        </div>
+
+                        <div class="project-info">
+
+                            <h3 class="project-title">Rocket Escape Game</h3>
+
+                            <p class="project-desc">
+                                Interactive 3D game built using Python and the Ursina Engine,
+                                where players repair a damaged rocket by collecting tools
+                                before launching into space.
+                            </p>
+
+                            <a href="https://github.com/avadhoot2309/Rocket-Escape-Game-Python" target="_blank"
+                                class="btn-project-view">
+                                View on GitHub
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- Project 4 -->
+                    <div class="project-card glass-panel reveal" data-project-id="4">
+
+                        <div class="project-img-wrapper">
+
+                            <div class="project-fallback-img gradient-purple">
+
+                                <span class="project-title-large">XLM</span>
+
+                                <div class="glass-device-mockup leaf-layout">
+                                    <div class="leaf-shape"></div>
+                                </div>
+
+                            </div>
+
+                            <div class="project-tag">Blockchain</div>
+
+                        </div>
+
+                        <div class="project-info">
+
+                            <h3 class="project-title">GDG Stellar Workshop</h3>
+
+                            <p class="project-desc">
+                                Lightweight smart contract for the Stellar Soroban blockchain,
+                                enabling secure and efficient management of digital access passes.
+                            </p>
+
+                            <a href="https://github.com/avadhoot2309/GDG-Stellar-Workshop" target="_blank"
+                                class="btn-project-view">
+                                View on GitHub
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+                <!-- Achievements & Certifications Section -->
+                <section id="credentials" class="credentials-section section-padding">
+                    <div class="section-container">
+                        <div class="section-header reveal-text">
+                            <span class="section-sub">AWARDS &amp; DIPLOMAS</span>
+                            <h2 class="section-title">Achievements</h2>
+                            <div class="header-line"></div>
+                        </div>
+
+                        <div class="credentials-grid">
+                            <div class="credential-card glass-panel reveal">
+                                <div class="cred-icon"><i class="fa-solid fa-trophy"></i></div>
+                                <div class="cred-year">2025</div>
+                                <h3 class="cred-title">Awwwards Honorable Mention</h3>
+                                <p class="cred-desc">Recognized for visual design excellence and fluid UX architecture
+                                    on the
+                                    Aetheria Luxury Storefront.</p>
+                            </div>
+
+                            <div class="credential-card glass-panel reveal">
+                                <div class="cred-icon"><i class="fa-solid fa-award"></i></div>
+                                <div class="cred-year">2024</div>
+                                <h3 class="cred-title">CSS Design Awards: Best UI</h3>
+                                <p class="cred-desc">Awarded Best UI and Innovation for layout layering and creative
+                                    frosted
+                                    elements on the Nova Dashboard.</p>
+                            </div>
+
+                            <div class="credential-card glass-panel reveal">
+                                <div class="cred-icon"><i class="fa-solid fa-certificate"></i></div>
+                                <div class="cred-year">2023</div>
+                                <h3 class="cred-title">Webflow Site of the Day</h3>
+                                <p class="cred-desc">Vortex Interactive Agency landing page selected as Site of the Day
+                                    for
+                                    exceptional web design and micro-interactions.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Testimonials Section -->
+                <section id="testimonials" class="testimonials-section section-padding">
+                    <div class="section-container">
+                        <div class="section-header reveal-text">
+                            <span class="section-sub">CLIENT REVIEWS</span>
+                            <h2 class="section-title">Testimonials</h2>
+                            <div class="header-line"></div>
+                        </div>
+
+                        <!-- Carousel Slider -->
+                        <div class="testimonials-slider-container reveal">
+                            <div class="testimonials-wrapper" id="testimonials-wrapper">
+                                <!-- Testimonial 1 -->
+                                <div class="testimonial-slide glass-panel">
+                                    <div class="rating">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <blockquote class="testimonial-text">
+                                        "Rayhan is a design wizard. He transformed our complex crypto analytics
+                                        workspace into a
+                                        beautiful, frosted visual dashboard that clients absolutely love. His attention
+                                        to pixel
+                                        alignment and micro-interactions sets him apart."
+                                    </blockquote>
+                                    <div class="client-info">
+                                        <div class="client-avatar">
+                                            <span class="avatar-fallback">SM</span>
+                                        </div>
+                                        <div class="client-details">
+                                            <h4 class="client-name">Sarah Mercer</h4>
+                                            <p class="client-title">Product VP at Nova Wealth</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Testimonial 2 -->
+                                <div class="testimonial-slide glass-panel">
+                                    <div class="rating">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                    </div>
+                                    <blockquote class="testimonial-text">
+                                        "Working with Rayhan was a pleasure. He understood the luxury aesthetics of
+                                        Aetheria
+                                        instantly. The frosted layouts, custom animations, and mobile-first
+                                        responsiveness he
+                                        delivered surpassed our expectations."
+                                    </blockquote>
+                                    <div class="client-info">
+                                        <div class="client-avatar">
+                                            <span class="avatar-fallback">AH</span>
+                                        </div>
+                                        <div class="client-details">
+                                            <h4 class="client-name">Albert Henderson</h4>
+                                            <p class="client-title">Creative Director at Aetheria</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Testimonial 3 -->
+                                <div class="testimonial-slide glass-panel">
+                                    <div class="rating">
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star"></i>
+                                        <i class="fa-solid fa-star-half-stroke"></i>
+                                    </div>
+                                    <blockquote class="testimonial-text">
+                                        "Rayhan did a stellar job rebuilding our interactive agency website. The custom
+                                        video
+                                        backgrounds, parallax sliders, and magnetic scroll animations have significantly
+                                        boosted
+                                        our visitor engagement rate by over 45%."
+                                    </blockquote>
+                                    <div class="client-info">
+                                        <div class="client-avatar">
+                                            <span class="avatar-fallback">RD</span>
+                                        </div>
+                                        <div class="client-details">
+                                            <h4 class="client-name">Rian Dewantara</h4>
+                                            <p class="client-title">Founder of Vortex Media</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Slide Controls -->
+                            <div class="carousel-controls">
+                                <button class="control-btn prev-btn" id="prev-testimonial"
+                                    aria-label="Previous Testimonial">
+                                    <i class="fa-solid fa-chevron-left"></i>
+                                </button>
+                                <div class="carousel-dots" id="carousel-dots">
+                                    <!-- Dynamically added active dots -->
+                                </div>
+                                <button class="control-btn next-btn" id="next-testimonial"
+                                    aria-label="Next Testimonial">
+                                    <i class="fa-solid fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact Section -->
+                <section id="contact" class="contact-section section-padding">
+                    <div class="section-container">
+                        <div class="section-header reveal-text">
+                            <span class="section-sub">LET'S CONNECT</span>
+                            <h2 class="section-title">Get In Touch</h2>
+                            <div class="header-line"></div>
+                        </div>
+
+                        <div class="contact-grid">
+                            <!-- Left: Contact Details -->
+                            <div class="contact-info-panel glass-panel reveal">
+                                <h3 class="panel-subtitle">Contact Information</h3>
+                                <p class="contact-prompt">Have a project, a job opportunity, or just want to chat? Drop
+                                    me a
+                                    message and I'll reply within 24 hours.</p>
+
+                                <div class="contact-links">
+                                    <div class="contact-link-item">
+                                        <div class="link-icon"><i class="fa-solid fa-envelope"></i></div>
+                                        <div class="link-content">
+                                            <span class="link-label">EMAIL ME</span>
+                                            <a href="mailto:rayhan.aditya@design.com"
+                                                class="link-value">rayhan.aditya@design.com</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="contact-link-item">
+                                        <div class="link-icon"><i class="fa-solid fa-phone"></i></div>
+                                        <div class="link-content">
+                                            <span class="link-label">CALL ME</span>
+                                            <a href="tel:+628123456789" class="link-value">+62 812 3456 789</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="contact-link-item">
+                                        <div class="link-icon"><i class="fa-solid fa-location-dot"></i></div>
+                                        <div class="link-content">
+                                            <span class="link-label">LOCATION</span>
+                                            <span class="link-value">Jakarta, Indonesia / Available Worldwide</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Social Media Icons -->
+                                <div class="social-networks">
+                                    <a href="https://linkedin.com" target="_blank" class="social-icon"
+                                        aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                                    <a href="https://dribbble.com" target="_blank" class="social-icon"
+                                        aria-label="Dribbble"><i class="fa-brands fa-dribbble"></i></a>
+                                    <a href="https://behance.net" target="_blank" class="social-icon"
+                                        aria-label="Behance"><i class="fa-brands fa-behance"></i></a>
+                                    <a href="https://github.com" target="_blank" class="social-icon"
+                                        aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                                </div>
+                            </div>
+
+                            <!-- Right: Form -->
+                            <div class="contact-form-panel glass-panel reveal">
+                                <h3 class="panel-subtitle">Send a Message</h3>
+                                <form id="contact-form" novalidate>
+                                    <div class="form-row">
+                                        <div class="form-group">
+                                            <input type="text" id="user-name" name="name" required placeholder=" ">
+                                            <label for="user-name">Full Name</label>
+                                            <span class="error-msg">Please enter your name</span>
+                                        </div>
+                                        <div class="form-group">
+                                            <input type="email" id="user-email" name="email" required placeholder=" ">
+                                            <label for="user-email">Email Address</label>
+                                            <span class="error-msg">Please enter a valid email address</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <input type="text" id="form-subject" name="subject" required placeholder=" ">
+                                        <label for="form-subject">Subject</label>
+                                        <span class="error-msg">Please enter a subject</span>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <textarea id="form-message" name="message" required placeholder=" "
+                                            rows="5"></textarea>
+                                        <label for="form-message">Message Details</label>
+                                        <span class="error-msg">Please type your message details</span>
+                                    </div>
+
+                                    <button type="submit" class="btn btn-primary-glass submit-btn" id="submit-btn">
+                                        <span>Send Message</span>
+                                        <i class="fa-solid fa-paper-plane"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="footer-container">
+            <div class="footer-left">
+                <a href="#home" class="logo-link">R<span class="dot">.</span>A</a>
+                <p class="footer-bio">Creating digital products with premium visuals, glassmorphic layout principles,
+                    and custom responsive animations.</p>
+            </div>
+
+            <div class="footer-right">
+                <ul class="footer-nav">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#timeline">Timeline</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="footer-meta">
+                    <p class="copyright">&copy; 2026 Rayhan Aditya. All Rights Reserved.</p>
+                    <p class="designed-by">Designed with frosted glass aesthetics.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Top Button -->
+        <a href="#home" class="back-to-top" id="back-to-top" aria-label="Scroll to top">
+            <i class="fa-solid fa-arrow-up"></i>
+        </a>
+    </footer>
+
+    <!-- Project Detail Dynamic Modal -->
+    <div class="modal-backdrop" id="project-modal" aria-hidden="true" role="dialog">
+        <div class="modal-container">
+            <button class="modal-close" id="modal-close" aria-label="Close Case Study">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="modal-scroll-body">
+                <div class="modal-hero">
+                    <div class="modal-hero-visual" id="modal-hero-visual">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="modal-title-overlay">
+                        <span class="modal-tag" id="modal-tag">Tag</span>
+                        <h2 class="modal-title-heading" id="modal-title-heading">Project Title</h2>
+                    </div>
+                </div>
+
+                <div class="modal-content-grid">
+                    <div class="modal-meta-box">
+                        <div class="meta-item">
+                            <span class="meta-label">CLIENT</span>
+                            <span class="meta-val" id="modal-client">Client Name</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">ROLE</span>
+                            <span class="meta-val" id="modal-role">Lead UI Designer</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">DURATION</span>
+                            <span class="meta-val" id="modal-duration">3 Months</span>
+                        </div>
+                        <div class="meta-item">
+                            <span class="meta-label">TECH STACK</span>
+                            <div class="modal-tags-list" id="modal-tech-list">
+                                <!-- Populated by JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="modal-case-body">
+                        <section class="case-section">
+                            <h3>Overview</h3>
+                            <p id="modal-overview-desc">Description of the project scope and client problem...</p>
+                        </section>
+
+                        <section class="case-section">
+                            <h3>Challenges</h3>
+                            <p id="modal-challenges-desc">What roadblocks were hit during the creative planning...</p>
+                        </section>
+
+                        <section class="case-section">
+                            <h3>Solution &amp; Design</h3>
+                            <p id="modal-solution-desc">How layout models, glassmorphic visual palettes, and custom
+                                animations solved the user core requirements...</p>
+                        </section>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Dialog Alert for Form Submission -->
+    <div class="modal-backdrop alert-backdrop" id="alert-modal" aria-hidden="true" role="alertdialog">
+        <div class="alert-box glass-panel">
+            <div class="alert-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3>Message Sent!</h3>
+            <p>Thank you for reaching out. Rayhan Aditya will get back to you shortly.</p>
+            <button class="btn btn-primary-glass" id="alert-close">Close</button>
+        </div>
+    </div>
+
+    <!-- Custom Script File -->
+    <script src="script.js"></script>
+</body>
+
+</html>
