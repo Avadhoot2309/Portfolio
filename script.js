@@ -26,51 +26,43 @@ function initHeroEntrance() {
     });
 }
 
+const cursor = document.querySelector(".glass-cursor");
+
+document.addEventListener("mousemove", (e) => {
+    cursor.style.left = e.clientX + "px";
+    cursor.style.top = e.clientY + "px";
+});
+
 /* ==========================================================================
-   1. PREMIUM CUSTOM CURSOR (Performant)
+   1. CUSTOM GLASS CURSOR
    ========================================================================== */
 function initCustomCursor() {
-    const outline = document.getElementById('cursor-outline');
-    
-    if (!outline) return;
+    if (!cursor) return;
 
-    // Detect if device supports hover
+    // Hide on touch devices
     if (window.matchMedia("(pointer: coarse)").matches) {
-        outline.style.display = "none";
+        cursor.style.display = "none";
         return;
     }
 
-    let mouseX = window.innerWidth / 2;
-    let mouseY = window.innerHeight / 2;
-    
-    // Outline trailing coordinates
-    let outlineX = mouseX;
-    let outlineY = mouseY;
-    
-    window.addEventListener('mousemove', (e) => {
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        
-        // Show cursor if it was hidden
-        outline.style.opacity = 1;
+    // Show cursor once mouse enters viewport
+    document.addEventListener('mouseenter', () => {
+        cursor.style.opacity = '1';
     });
-    
-    window.addEventListener('mouseout', () => {
-        outline.style.opacity = 0;
+    document.addEventListener('mouseleave', () => {
+        cursor.style.opacity = '0';
     });
 
-    // Animation loop for smooth trailing outline (Lerp)
-    const render = () => {
-        // Linear interpolation formula: current = current + (target - current) * speed
-        // Increased speed from 0.15 to 0.25 for a slightly tighter fluid feel
-        outlineX += (mouseX - outlineX) * 0.25;
-        outlineY += (mouseY - outlineY) * 0.25;
-        
-        outline.style.transform = `translate3d(${outlineX}px, ${outlineY}px, 0)`;
-        requestAnimationFrame(render);
-    };
-    
-    requestAnimationFrame(render);
+    // Hover grow effect on interactive elements
+    const interactives = document.querySelectorAll('a, button, .btn, input, textarea, select, [role="button"]');
+    interactives.forEach(el => {
+        el.addEventListener('mouseenter', () => cursor.classList.add('active'));
+        el.addEventListener('mouseleave', () => cursor.classList.remove('active'));
+    });
+
+    // Click shrink effect
+    document.addEventListener('mousedown', () => cursor.classList.add('click'));
+    document.addEventListener('mouseup', () => cursor.classList.remove('click'));
 }
 
 /* ==========================================================================
@@ -94,7 +86,7 @@ function initMobileNav() {
         item.addEventListener('click', () => {
             toggle.classList.remove('active');
             menu.classList.remove('active');
-            
+
             // Set active class visually
             navItems.forEach(n => n.classList.remove('active'));
             item.classList.add('active');
@@ -123,12 +115,12 @@ function initScrollEffects() {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
-                
+
                 // If it is the skills section, animate the circular progress bars
                 if (entry.target.id === 'skills' || entry.target.querySelector('.bar-circle')) {
                     animateSkillsCircles();
                 }
-                
+
                 // Keep observing once activated so they stay visible
                 revealObserver.unobserve(entry.target);
             }
@@ -140,40 +132,25 @@ function initScrollEffects() {
 
     reveals.forEach(el => revealObserver.observe(el));
 
-    // 4.2. Parallax background text shift
-    let lastScrollY = window.scrollY;
-    let ticking = false;
-
-    window.addEventListener('scroll', () => {
-        lastScrollY = window.scrollY;
-        if (!ticking) {
-            window.requestAnimationFrame(() => {
-
-
-                // Active nav item indicator highlight on scroll
-                let currentSectionId = '';
-                sections.forEach(sec => {
-                    const top = sec.offsetTop - 120;
-                    const height = sec.offsetHeight;
-                    if (lastScrollY >= top && lastScrollY < top + height) {
-                        currentSectionId = sec.getAttribute('id');
+    // 4.2. Active nav item indicator on scroll
+    const navObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const id = entry.target.getAttribute('id');
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                    if (item.getAttribute('href') === `#${id}`) {
+                        item.classList.add('active');
                     }
                 });
-
-                if (currentSectionId) {
-                    navItems.forEach(item => {
-                        item.classList.remove('active');
-                        if (item.getAttribute('href') === `#${currentSectionId}`) {
-                            item.classList.add('active');
-                        }
-                    });
-                }
-
-                ticking = false;
-            });
-            ticking = true;
-        }
+            }
+        });
+    }, {
+        threshold: 0.3, // Trigger when 30% of the section is visible
+        rootMargin: '-50px 0px -50px 0px' // Offset for the fixed header
     });
+
+    sections.forEach(sec => navObserver.observe(sec));
 
     // 4.3. Animate Skill Progress Rings
     function animateSkillsCircles() {
@@ -182,7 +159,7 @@ function initScrollEffects() {
             const percent = parseInt(circle.getAttribute('data-percent'), 10);
             const radius = circle.r.baseVal.value;
             const circumference = 2 * Math.PI * radius; // 314.159
-            
+
             // Calculate offset stroke
             const offset = circumference - (percent / 100) * circumference;
             circle.style.strokeDashoffset = offset;
@@ -205,7 +182,7 @@ function initTechStackHover() {
         const showDetails = () => {
             const name = card.getAttribute('data-name');
             const desc = card.getAttribute('data-desc');
-            
+
             // Add subtle active layout styling
             techCards.forEach(c => c.classList.remove('active-tech'));
             card.classList.add('active-tech');
@@ -213,7 +190,7 @@ function initTechStackHover() {
             // Animate detail swap
             displayBox.style.opacity = '0';
             displayBox.style.transform = 'translateY(5px)';
-            
+
             setTimeout(() => {
                 nameEl.textContent = name;
                 descEl.textContent = desc;
@@ -341,9 +318,9 @@ function initTestimonialsSlider() {
         const threshold = 80;
         const endX = isDragging ? startX : window.event.clientX || window.event.changedTouches?.[0]?.clientX;
         if (!endX) return;
-        
+
         const diff = endX - startX;
-        
+
         if (diff < -threshold) {
             nextSlide();
         } else if (diff > threshold) {
@@ -421,6 +398,9 @@ const PROJECTS_DATA = {
 };
 
 function initProjectModals() {
+    // Temporarily disabled project popup modal (uncomment return below to re-enable)
+    return;
+
     const modal = document.getElementById('project-modal');
     const closeBtn = document.getElementById('modal-close');
     const projectCards = document.querySelectorAll('.project-card');
@@ -473,7 +453,7 @@ function initProjectModals() {
         // 2. Open Modal overlay
         modal.classList.add('active');
         modal.setAttribute('aria-hidden', 'false');
-        
+
         // Prevent body scrolling
         document.body.style.overflow = 'hidden';
     }
@@ -492,7 +472,7 @@ function initProjectModals() {
     });
 
     closeBtn.addEventListener('click', closeModal);
-    
+
     // Close modal when clicking backdrop
     modal.addEventListener('click', (e) => {
         if (e.target === modal) closeModal();
@@ -541,7 +521,7 @@ function initContactForm() {
     function validateField(field) {
         const parent = field.el.parentElement;
         const isValid = field.validator(field.el.value);
-        
+
         if (!isValid) {
             parent.classList.add('invalid');
         } else {
@@ -552,7 +532,7 @@ function initContactForm() {
 
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        
+
         // Validate all fields
         let isFormValid = true;
         fields.forEach(field => {
@@ -564,13 +544,13 @@ function initContactForm() {
             // Form is successfully validated, trigger mock submission success
             alertModal.classList.add('active');
             alertModal.setAttribute('aria-hidden', 'false');
-            
+
             // Prevent body scroll
             document.body.style.overflow = 'hidden';
-            
+
             // Reset form
             form.reset();
-            
+
             // Remove any leftover class states
             fields.forEach(field => {
                 field.el.parentElement.classList.remove('invalid');

@@ -1,0 +1,15 @@
+{
+  "name": "portfolio-2.0",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portfolio website for Avadhoot Gurav",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.4.14"
+  }
+}

@@ -154,49 +154,64 @@ header.glass-panel:hover {
     transform: translateX(-50%);
 }
 
-/* --- Premium Custom Cursor --- */
+/* Hide default cursor on desktop */
 @media (pointer: fine) {
 
-    body,
-    a,
-    button,
-    .btn,
-    input,
-    textarea {
+    * {
         cursor: none;
     }
-}
 
-.cursor-dot {
-    position: fixed;
-    top: -4px;
-    left: -4px;
-    width: 8px;
-    height: 8px;
-    background-color: var(--accent-color);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 10000;
-    opacity: 0;
-    will-change: transform;
-}
+    .glass-cursor {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 999999;
+        opacity: 0;
+        will-change: left, top, width, height, opacity;
 
-.cursor-outline {
-    position: fixed;
-    top: -40px;
-    left: -40px;
-    width: 80px;
-    height: 80px;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    background-color: rgba(255, 255, 255, 0.02);
-    backdrop-filter: blur(4px) saturate(150%);
-    -webkit-backdrop-filter: blur(6px) saturate(150%);
-    box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05), 0 8px 32px rgba(0, 0, 0, 0.2);
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0;
-    will-change: transform;
+        /* Liquid Glass */
+        background: rgba(255, 255, 255, 0.12);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+
+        border: 1px solid rgba(255, 255, 255, 0.35);
+
+        box-shadow:
+            inset 0 1px 2px rgba(255, 255, 255, 0.6),
+            inset 0 -4px 8px rgba(255, 255, 255, 0.05),
+            0 6px 20px rgba(0, 0, 0, .22);
+
+        transform: translate(-50%, -50%);
+        transition:
+            width .18s ease,
+            height .18s ease,
+            opacity .3s ease,
+            background .2s ease;
+    }
+
+    /* Hover effect */
+    .glass-cursor.active {
+        width: 48px;
+        height: 48px;
+
+        background: rgba(255, 255, 255, 0.18);
+
+        border: 1px solid rgba(255, 255, 255, .55);
+
+        box-shadow:
+            inset 0 2px 6px rgba(255, 255, 255, .8),
+            0 8px 28px rgba(255, 255, 255, .18),
+            0 10px 35px rgba(0, 0, 0, .25);
+    }
+
+    /* Click effect */
+    .glass-cursor.click {
+        transform: translate(-50%, -50%) scale(.78);
+    }
 }
 
 /* --- Button Component Styling --- */
@@ -242,7 +257,6 @@ header.glass-panel:hover {
     transform: translateY(-2px);
 }
 
-/* --- Navigation Header --- */
 .main-header {
     position: fixed;
     top: 24px;
@@ -254,7 +268,7 @@ header.glass-panel:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0 50px;
+    padding: 0 80px;
     border-radius: 35px;
     z-index: 1000;
 }
@@ -369,7 +383,7 @@ header.glass-panel:hover {
     transform: translateY(110%);
     opacity: 0;
     transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s),
-                opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s);
+        opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0s);
 }
 
 /* Triggered state */
@@ -383,7 +397,7 @@ header.glass-panel:hover {
     opacity: 0;
     transform: translateX(-50%) translateY(-30px);
     transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s,
-                transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
 }
 
 .hero-loaded .hero-animate-header {
@@ -396,7 +410,7 @@ header.glass-panel:hover {
     opacity: 0;
     transform: scale(1.08) translateX(30px);
     transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s,
-                transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
 }
 
 .hero-loaded .hero-animate-video {
@@ -409,7 +423,7 @@ header.glass-panel:hover {
     opacity: 0;
     transform: translateY(30px);
     transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.15s,
-                transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.15s;
+        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) 1.15s;
 }
 
 .hero-loaded .hero-animate-cta {
@@ -451,9 +465,10 @@ header.glass-panel:hover {
     position: relative;
     display: flex;
     align-items: center;
-    width: 100%;
-    margin: 0;
-    padding: 0 40px 0 80px;
+    width: 98%;
+    max-width: 1800px;
+    margin: 0 auto;
+    padding: 0 80px;
     z-index: 3;
     height: 100%;
     background: none;
@@ -469,8 +484,8 @@ header.glass-panel:hover {
     z-index: 5;
     flex: 0 0 42%;
     max-width: 42%;
-    padding-top: 140px;
-    padding-bottom: 60px;
+    padding-top: 110px;
+    padding-bottom: 40px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -503,9 +518,9 @@ header.glass-panel:hover {
 /* Main Name */
 .hero-name {
     font-family: 'Bebas Neue', sans-serif;
-    font-size: clamp(5rem, 10vw, 9rem);
+    font-size: clamp(4.5rem, 8vw, 7.5rem);
     font-weight: 400;
-    line-height: 0.85;
+    line-height: 0.9;
     letter-spacing: 0.1px;
     text-transform: uppercase;
     color: #ffffff;
@@ -527,15 +542,84 @@ header.glass-panel:hover {
     margin-bottom: 0;
 }
 
+/* Typing Animation */
+.hero-subtitle-wrapper {
+    margin-bottom: 18px;
+    min-height: 28px;
+    /* reserves space so layout doesn't shift */
+}
+
+.typing-text {
+    position: relative;
+    display: inline-block;
+}
+
+.typing-text .text-content {
+    display: inline-block;
+    clip-path: inset(0 100% 0 0);
+}
+
+.hero-loaded .typing-text .text-content {
+    animation: typeReveal 1.5s steps(17, end) 1.1s forwards;
+}
+
+.typing-text::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 2px;
+    background: var(--accent-color);
+    animation: blink-caret 0.75s step-end infinite;
+}
+
+.hero-loaded .typing-text::after {
+    animation: moveCaret 1.5s steps(17, end) 1.1s forwards,
+        blink-caret 0.75s step-end infinite;
+}
+
+@keyframes typeReveal {
+    0% {
+        clip-path: inset(0 100% 0 0);
+    }
+
+    100% {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+@keyframes moveCaret {
+    0% {
+        left: 0;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+@keyframes blink-caret {
+
+    0%,
+    100% {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
 /* Description */
 .hero-desc {
     font-family: 'Poppins', sans-serif;
-    font-size: 1rem;
-    line-height: 1.8;
+    font-size: 0.95rem;
+    line-height: 1.7;
     color: rgba(255, 255, 255, 0.75);
     max-width: 480px;
     margin-bottom: 0;
-    margin-top: 18px;
+    margin-top: 14px;
 }
 
 /* --- CTA Button Group (Hire Me + Resume) --- */
@@ -543,8 +627,8 @@ header.glass-panel:hover {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-top: 32px;
-    margin-bottom: 28px;
+    margin-top: 24px;
+    margin-bottom: 0;
 }
 
 .hero-cta-group .btn {
@@ -593,13 +677,13 @@ header.glass-panel:hover {
     z-index: 2;
     overflow: hidden;
     /* CSS Mask: fade left + bottom + top + right edges */
-    -webkit-mask-image: 
+    -webkit-mask-image:
         linear-gradient(to right, transparent 0%, black 22%),
         linear-gradient(to top, transparent 0%, black 15%),
         linear-gradient(to bottom, transparent 0%, black 10%),
         linear-gradient(to left, transparent 0%, black 5%);
     -webkit-mask-composite: destination-in;
-    mask-image: 
+    mask-image:
         linear-gradient(to right, transparent 0%, black 22%),
         linear-gradient(to top, transparent 0%, black 15%),
         linear-gradient(to bottom, transparent 0%, black 10%),
@@ -1050,7 +1134,7 @@ header.glass-panel:hover {
 .project-card {
     border-radius: var(--border-radius-lg);
     overflow: hidden;
-    cursor: pointer;
+    cursor: default;
     display: flex;
     flex-direction: column;
 }
@@ -1248,51 +1332,146 @@ header.glass-panel:hover {
 }
 
 /* ==========================================================================
-   ACHIEVEMENTS & CERTIFICATIONS
+   ACHIEVEMENTS & CERTIFICATIONS — Editorial List Layout
    ========================================================================== */
-.credentials-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
+
+/* --- Creative Section Title --- */
+.achievements-hero-title {
+    margin-bottom: 60px;
 }
 
-.credential-card {
-    padding: 40px 30px;
+.achievements-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 5vw, 3.8rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+}
+
+.achievements-headline-italic {
+    font-style: italic;
+    background: linear-gradient(135deg, #2d9f6f 0%, #d4a843 50%, #c0392b 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* --- Achievement List Container --- */
+.achievements-list {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--glass-border);
     border-radius: var(--border-radius-lg);
-    text-align: center;
+    overflow: hidden;
 }
 
-.credential-card:hover {
-    background: var(--accent-light);
-    border-color: rgba(168, 46, 46, 0.15);
+/* --- Individual Achievement Row --- */
+.achievement-row {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 28px 40px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background var(--transition-speed-fast) var(--transition-curve);
 }
 
-.cred-icon {
+.achievement-row:last-child {
+    border-bottom: none;
+}
+
+.achievement-row:hover {
+    background: rgba(255, 255, 255, 0.04);
+}
+
+/* --- Number --- */
+.achievement-num {
+    font-family: 'Playfair Display', serif;
     font-size: 2.2rem;
-    color: var(--accent-color);
-    margin-bottom: 20px;
+    font-weight: 400;
+    color: var(--text-muted);
+    min-width: 60px;
+    flex-shrink: 0;
+    opacity: 0.6;
+    transition: opacity var(--transition-speed-fast) var(--transition-curve),
+        color var(--transition-speed-fast) var(--transition-curve);
 }
 
-.cred-year {
+.achievement-row:hover .achievement-num {
+    opacity: 1;
+    color: var(--text-secondary);
+}
+
+/* --- Info Block (title + org) --- */
+.achievement-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.achievement-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    line-height: 1.4;
+}
+
+.achievement-org {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    line-height: 1.4;
+}
+
+/* --- Badge Pill --- */
+.achievement-badge {
     font-family: 'Outfit', sans-serif;
     font-weight: 700;
-    font-size: 0.8rem;
-    letter-spacing: 1px;
-    color: var(--text-muted);
-    margin-bottom: 8px;
+    font-size: 0.68rem;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 30px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    transition: transform var(--transition-speed-fast) var(--transition-curve),
+        box-shadow var(--transition-speed-fast) var(--transition-curve);
 }
 
-.cred-title {
-    font-size: 1.2rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-    color: var(--text-primary);
+.achievement-row:hover .achievement-badge {
+    transform: scale(1.05);
 }
 
-.cred-desc {
-    font-size: 0.85rem;
-    color: var(--text-secondary);
-    line-height: 1.6;
+/* Badge color variants */
+.badge-runner {
+    background: rgba(192, 57, 43, 0.12);
+    color: #e74c3c;
+    border: 1px solid rgba(192, 57, 43, 0.2);
+}
+
+.badge-top10 {
+    background: rgba(52, 152, 219, 0.12);
+    color: #5dade2;
+    border: 1px solid rgba(52, 152, 219, 0.2);
+}
+
+.badge-finalist {
+    background: rgba(155, 89, 182, 0.12);
+    color: #bb8fce;
+    border: 1px solid rgba(155, 89, 182, 0.2);
+}
+
+.badge-gold {
+    background: rgba(241, 196, 15, 0.15);
+    color: #f1c40f;
+    border: 1px solid rgba(241, 196, 15, 0.25);
+}
+
+.badge-silver {
+    background: rgba(189, 195, 199, 0.15);
+    color: #bdc3c7;
+    border: 1px solid rgba(189, 195, 199, 0.25);
 }
 
 /* ==========================================================================
@@ -2138,12 +2317,8 @@ header.glass-panel:hover {
         padding: 40px 30px;
     }
 
-    .credentials-grid {
-        grid-template-columns: 1fr 1fr;
-    }
-
-    .credential-card:last-child {
-        grid-column: span 2;
+    .achievement-row {
+        padding: 24px 30px;
     }
 }
 
@@ -2311,16 +2486,28 @@ header.glass-panel:hover {
         opacity: 0.15;
     }
 
-    .credentials-grid {
-        grid-template-columns: 1fr;
+    .achievement-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 20px;
+    }
+
+    .achievement-num {
+        font-size: 1.4rem;
+        min-width: auto;
+    }
+
+    .achievement-badge {
+        align-self: flex-start;
+    }
+
+    .achievements-headline {
+        font-size: 1.8rem;
     }
 
     .circles-container {
         grid-template-columns: 1fr;
-    }
-
-    .credential-card:last-child {
-        grid-column: span 1;
     }
 
     .testimonial-slide {
