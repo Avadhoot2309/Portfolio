@@ -81,15 +81,18 @@ function initMobileNav() {
         menu.classList.toggle('active');
     });
 
-    // Close menu when clicking nav link
-    navItems.forEach(item => {
+    // Close menu when clicking any link inside the menu
+    const menuLinks = menu.querySelectorAll('a');
+    menuLinks.forEach(item => {
         item.addEventListener('click', () => {
             toggle.classList.remove('active');
             menu.classList.remove('active');
 
-            // Set active class visually
-            navItems.forEach(n => n.classList.remove('active'));
-            item.classList.add('active');
+            // Set active class visually if it is a nav-item
+            if (item.classList.contains('nav-item')) {
+                navItems.forEach(n => n.classList.remove('active'));
+                item.classList.add('active');
+            }
         });
     });
 
