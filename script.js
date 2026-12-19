@@ -42,31 +42,50 @@ function initHeroVideo() {
     video.setAttribute('playsinline', '');
     video.setAttribute('loop', '');
 
+    let isVideoInView = true;
+
     const tryPlay = () => {
+        if (!isVideoInView) return;
         const playPromise = video.play();
         if (playPromise && typeof playPromise.catch === 'function') {
             playPromise.catch(() => {
                 // Mobile browsers may defer autoplay until first user interaction
                 const resumeOnGesture = () => {
-                    video.play().catch(() => {});
+                    if (isVideoInView) video.play().catch(() => {});
                 };
                 document.addEventListener('touchstart', resumeOnGesture, { once: true, passive: true });
                 document.addEventListener('click', resumeOnGesture, { once: true });
-                document.addEventListener('scroll', resumeOnGesture, { once: true, passive: true });
             });
         }
     };
 
+    // Pause video while scrolled off-screen to keep mobile scrolling silky smooth
+    if ('IntersectionObserver' in window) {
+        const videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                isVideoInView = entry.isIntersecting;
+                if (isVideoInView && !document.hidden) {
+                    tryPlay();
+                } else if (!video.paused) {
+                    video.pause();
+                }
+            });
+        }, { threshold: 0.05 });
+        videoObserver.observe(video);
+    }
+
     // Fallback loop handler for mobile browsers that occasionally ignore loop attr
     video.addEventListener('ended', () => {
         video.currentTime = 0;
-        video.play().catch(() => {});
+        if (isVideoInView) video.play().catch(() => {});
     });
 
     // Resume smoothly when returning to the tab on mobile/desktop
     document.addEventListener('visibilitychange', () => {
-        if (!document.hidden && video.paused) {
+        if (!document.hidden && isVideoInView && video.paused) {
             video.play().catch(() => {});
+        } else if (document.hidden && !video.paused) {
+            video.pause();
         }
     });
 
@@ -194,12 +213,26 @@ function initScrollEffects() {
         }
     };
 
+    let pendingReveals = Array.from(reveals);
+    let sectionOffsets = [];
+    let maxScroll = 0;
+
+    // Cache layout metrics outside scroll frames to prevent forced reflows / FPS drops
+    const measureSections = () => {
+        sectionOffsets = Array.from(sections).map(sec => ({
+            id: sec.getAttribute('id'),
+            top: sec.offsetTop
+        }));
+        maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    };
+
     // 4.1. Reveal elements on viewport entrance (mobile-friendly low threshold)
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 activateElement(entry.target);
                 revealObserver.unobserve(entry.target);
+                pendingReveals = pendingReveals.filter(el => el !== entry.target);
             }
         });
     }, {
@@ -209,40 +242,48 @@ function initScrollEffects() {
 
     reveals.forEach(el => revealObserver.observe(el));
 
-    // Fallback: reveal any element already visible/passed on load or fast mobile scroll
+    // Fallback: reveal elements already visible/passed on load or fast mobile scroll
     const checkVisibleReveals = () => {
+        if (pendingReveals.length === 0) return;
         const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
-        reveals.forEach(el => {
-            if (el.classList.contains('active')) return;
+        pendingReveals = pendingReveals.filter(el => {
+            if (el.classList.contains('active')) return false;
             const rect = el.getBoundingClientRect();
             if (rect.top < viewportHeight - 10) {
                 activateElement(el);
                 revealObserver.unobserve(el);
+                return false;
             }
+            return true;
         });
     };
 
-    // 4.2. Active nav item indicator on scroll (works for tall stacked mobile sections)
+    // 4.2. Active nav item indicator on scroll (zero layout reads during scroll)
     let scrollTicking = false;
+    let lastActiveId = '';
     const updateActiveNav = () => {
-        const scrollPos = window.scrollY + Math.min(window.innerHeight * 0.35, 220);
-        let currentId = sections[0]?.getAttribute('id') || '';
+        if (sectionOffsets.length === 0) return;
+        const y = window.scrollY;
+        const scrollPos = y + Math.min(window.innerHeight * 0.35, 220);
+        let currentId = sectionOffsets[0].id || '';
 
-        sections.forEach(sec => {
-            if (sec.offsetTop <= scrollPos) {
-                currentId = sec.getAttribute('id');
+        for (let i = 0; i < sectionOffsets.length; i++) {
+            if (sectionOffsets[i].top <= scrollPos) {
+                currentId = sectionOffsets[i].id;
             }
-        });
-
-        // Ensure Contact highlights at the very bottom of the page
-        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-            const lastSec = sections[sections.length - 1];
-            if (lastSec) currentId = lastSec.getAttribute('id');
         }
 
-        navItems.forEach(item => {
-            item.classList.toggle('active', item.getAttribute('href') === `#${currentId}`);
-        });
+        // Ensure Contact highlights at the very bottom of the page
+        if (y >= maxScroll - 40) {
+            currentId = sectionOffsets[sectionOffsets.length - 1].id;
+        }
+
+        if (currentId !== lastActiveId) {
+            lastActiveId = currentId;
+            navItems.forEach(item => {
+                item.classList.toggle('active', item.getAttribute('href') === `#${currentId}`);
+            });
+        }
     };
 
     const onScroll = () => {
@@ -256,11 +297,25 @@ function initScrollEffects() {
         }
     };
 
+    let resizeTimer = null;
+    const onResize = () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+            measureSections();
+            checkVisibleReveals();
+            lastActiveId = '';
+            updateActiveNav();
+        }, 150);
+    };
+
     window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
     window.addEventListener('load', () => {
+        measureSections();
         checkVisibleReveals();
         updateActiveNav();
     });
+    measureSections();
     checkVisibleReveals();
     updateActiveNav();
 
