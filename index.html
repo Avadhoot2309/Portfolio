@@ -26,6 +26,9 @@
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
+    <!-- Devicon Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+
     <!-- Custom Style Sheet -->
     <link rel="stylesheet" href="style.css">
 </head>
@@ -52,7 +55,8 @@
         </nav>
         <div class="header-actions">
             <a href="#contact" class="btn btn-primary-glass">Let's Talk <i class="fa-solid fa-arrow-right"></i></a>
-            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu">
+            <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" aria-expanded="false"
+                aria-controls="nav-menu">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
@@ -67,8 +71,8 @@
             <!-- Right side: Video -->
             <div class="hero-panel-right-video hero-animate-video">
                 <div class="video-wrapper">
-                    <video autoplay muted playsinline preload="none" id="hero-video" class="hero-video">
-                        <source src="Looping video.mp4">
+                    <video autoplay loop muted playsinline preload="auto" id="hero-video" class="hero-video">
+                        <source src="Looping video.mp4" type="video/mp4">
                         Your browser does not support the video tag.
                     </video>
                 </div>
@@ -261,7 +265,7 @@
                         <div class="circles-container">
                             <div class="circle-card">
                                 <div class="circle-box">
-                                    <svg class="progress-svg" width="120" height="120">
+                                    <svg class="progress-svg" width="120" height="120" viewBox="0 0 120 120">
                                         <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
                                         <circle class="bar-circle" cx="60" cy="60" r="50" data-percent="95"></circle>
                                     </svg>
@@ -272,7 +276,7 @@
 
                             <div class="circle-card">
                                 <div class="circle-box">
-                                    <svg class="progress-svg" width="120" height="120">
+                                    <svg class="progress-svg" width="120" height="120" viewBox="0 0 120 120">
                                         <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
                                         <circle class="bar-circle" cx="60" cy="60" r="50" data-percent="90"></circle>
                                     </svg>
@@ -283,7 +287,7 @@
 
                             <div class="circle-card">
                                 <div class="circle-box">
-                                    <svg class="progress-svg" width="120" height="120">
+                                    <svg class="progress-svg" width="120" height="120" viewBox="0 0 120 120">
                                         <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
                                         <circle class="bar-circle" cx="60" cy="60" r="50" data-percent="85"></circle>
                                     </svg>
@@ -294,7 +298,7 @@
 
                             <div class="circle-card">
                                 <div class="circle-box">
-                                    <svg class="progress-svg" width="120" height="120">
+                                    <svg class="progress-svg" width="120" height="120" viewBox="0 0 120 120">
                                         <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
                                         <circle class="bar-circle" cx="60" cy="60" r="50" data-percent="80"></circle>
                                     </svg>
@@ -346,8 +350,6 @@
                                 <i class="fa-brands fa-git-alt git-icon"></i>
                                 <span>Git</span>
                             </div>
-                            <link rel="stylesheet"
-                                href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
 
                             <div class="tech-icon-card" data-name="Firebase"
                                 data-desc="Backend-as-a-Service for authentication, Firestore, Realtime Database, Cloud Storage, Hosting, Analytics, and Cloud Functions.">
@@ -615,14 +617,14 @@
                                     message and I'll reply within 24 hours.</p>
 
                                 <div class="contact-links">
-                                    <div class="contact-link-item">
+                                    <a href="mailto:4vadhootgurav@gmail.com" class="contact-link-item"
+                                        aria-label="Email Avadhoot Gurav at 4vadhootgurav@gmail.com">
                                         <div class="link-icon"><i class="fa-solid fa-envelope"></i></div>
                                         <div class="link-content">
                                             <span class="link-label">EMAIL ME</span>
-                                            <a href="mailto:4vadhootgurav@gmail.com"
-                                                class="link-value">4vadhootgurav@gmail.com</a>
+                                            <span class="link-value">4vadhootgurav@gmail.com</span>
                                         </div>
-                                    </div>
+                                    </a>
 
 
                                     <div class="contact-link-item">
@@ -646,7 +648,11 @@
                             <!-- Right: Form -->
                             <div class="contact-form-panel glass-panel reveal">
                                 <h3 class="panel-subtitle">Send a Message</h3>
-                                <form id="contact-form" novalidate>
+                                <form id="contact-form" action="https://formsubmit.co/4vadhootgurav@gmail.com"
+                                    method="POST" novalidate>
+                                    <!-- Honeypot field for spam protection -->
+                                    <input type="text" name="_honey" class="hp-field" tabindex="-1" autocomplete="off"
+                                        aria-hidden="true">
                                     <div class="form-row">
                                         <div class="form-group">
                                             <input type="text" id="user-name" name="name" required placeholder=" ">
@@ -779,9 +785,9 @@
     <!-- Custom Dialog Alert for Form Submission -->
     <div class="modal-backdrop alert-backdrop" id="alert-modal" aria-hidden="true" role="alertdialog">
         <div class="alert-box glass-panel">
-            <div class="alert-icon"><i class="fa-solid fa-circle-check"></i></div>
-            <h3>Message Sent!</h3>
-            <p>Thank you for reaching out. Avadhoot Gurav will get back to you shortly.</p>
+            <div class="alert-icon" id="alert-icon"><i class="fa-solid fa-circle-check"></i></div>
+            <h3 id="alert-title">Message Sent!</h3>
+            <p id="alert-message">Thank you for reaching out. Avadhoot Gurav will get back to you shortly.</p>
             <button class="btn btn-primary-glass" id="alert-close">Close</button>
         </div>
     </div>

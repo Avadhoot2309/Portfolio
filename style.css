@@ -52,8 +52,10 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 90px;
     font-size: 16px;
     overflow-x: hidden;
+    overflow-x: clip;
     background-color: var(--bg-primary);
 }
 
@@ -63,9 +65,12 @@ body {
     color: var(--text-primary);
     line-height: 1.6;
     overflow-x: hidden;
+    overflow-x: clip;
     min-height: 100vh;
+    min-height: 100svh;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    -webkit-tap-highlight-color: transparent;
 }
 
 a {
@@ -92,6 +97,7 @@ section {
 
 .full-screen {
     min-height: 100vh;
+    min-height: 100svh;
     display: flex;
     align-items: center;
 }
@@ -143,25 +149,32 @@ h6 {
     transition: all var(--transition-speed-normal) var(--transition-curve);
 }
 
-.glass-panel:hover {
-    background: var(--glass-bg-hover);
-    border-color: var(--glass-border-hover);
-    box-shadow: var(--glass-shadow-hover);
-    transform: translateY(-2px);
+@media (hover: hover) {
+    .glass-panel:hover {
+        background: var(--glass-bg-hover);
+        border-color: var(--glass-border-hover);
+        box-shadow: var(--glass-shadow-hover);
+        transform: translateY(-2px);
+    }
+
+    header.glass-panel:hover {
+        transform: translateX(-50%);
+    }
 }
 
-header.glass-panel:hover {
-    transform: translateX(-50%);
+.glass-cursor {
+    display: none;
 }
 
-/* Hide default cursor on desktop */
-@media (pointer: fine) {
+/* Hide default cursor on desktop with precise pointer */
+@media (hover: hover) and (pointer: fine) {
 
     * {
         cursor: none;
     }
 
     .glass-cursor {
+        display: block;
         position: fixed;
         top: 0;
         left: 0;
@@ -226,6 +239,7 @@ header.glass-panel:hover {
     padding: 12px 28px;
     border-radius: 30px;
     cursor: pointer;
+    touch-action: manipulation;
     transition: all var(--transition-speed-fast) var(--transition-curve);
     border: 1px solid transparent;
 }
@@ -454,8 +468,10 @@ header.glass-panel:hover {
     justify-content: center;
     align-items: center;
     height: 100vh;
-    min-height: 100vh;
+    height: 100svh;
+    min-height: 600px;
     max-height: 100vh;
+    max-height: 100svh;
 }
 
 /* Extra bottom fade overlay for seamless blend */
@@ -978,12 +994,14 @@ header.glass-panel:hover {
 }
 
 .progress-svg {
+    width: 100%;
+    height: 100%;
     transform: rotate(-90deg);
 }
 
 .bg-circle {
     fill: none;
-    stroke: rgba(0, 0, 0, 0.03);
+    stroke: rgba(255, 255, 255, 0.08);
     stroke-width: 6;
 }
 
@@ -992,8 +1010,8 @@ header.glass-panel:hover {
     stroke: var(--accent-color);
     stroke-width: 6;
     stroke-linecap: round;
-    stroke-dasharray: 314;
-    stroke-dashoffset: 314;
+    stroke-dasharray: 314.16;
+    stroke-dashoffset: 314.16;
     transition: stroke-dashoffset 1.8s var(--transition-curve);
 }
 
@@ -1050,10 +1068,15 @@ header.glass-panel:hover {
     transition: all var(--transition-speed-fast) var(--transition-curve);
 }
 
-.tech-icon-card:hover {
+.tech-icon-card:hover,
+.tech-icon-card.active-tech {
     background: var(--accent-light);
-    border-color: rgba(168, 46, 46, 0.2);
+    border-color: rgba(192, 57, 43, 0.45);
     transform: scale(1.05);
+}
+
+.tech-icon-card.active-tech span {
+    color: var(--text-primary);
 }
 
 .tech-icon-card i {
@@ -1655,7 +1678,14 @@ header.glass-panel:hover {
     display: flex;
     align-items: center;
     gap: 20px;
+}
+
+a.contact-link-item {
     cursor: pointer;
+}
+
+a.contact-link-item:hover .link-value {
+    color: var(--accent-color);
 }
 
 .link-icon {
@@ -1670,6 +1700,7 @@ header.glass-panel:hover {
     color: var(--accent-color);
     font-size: 1.2rem;
     box-shadow: var(--glass-shadow);
+    flex-shrink: 0;
     transition: all var(--transition-speed-fast) var(--transition-curve);
 }
 
@@ -1682,6 +1713,7 @@ header.glass-panel:hover {
 .link-content {
     display: flex;
     flex-direction: column;
+    min-width: 0;
 }
 
 .link-label {
@@ -1820,11 +1852,26 @@ header.glass-panel:hover {
     transform: translateY(0);
 }
 
+.hp-field {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+}
+
 .submit-btn {
     width: 100%;
     padding: 16px;
     border-radius: var(--border-radius-md);
     font-size: 1rem;
+}
+
+.submit-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+    transform: none;
 }
 
 /* ==========================================================================
@@ -1880,7 +1927,8 @@ header.glass-panel:hover {
 
 .footer-nav {
     display: flex;
-    gap: 25px;
+    flex-wrap: wrap;
+    gap: 14px 25px;
 }
 
 .footer-nav a {
@@ -2174,6 +2222,20 @@ header.glass-panel:hover {
     animation: scaleCheck 0.5s var(--transition-curve) forwards;
 }
 
+.alert-icon.error {
+    color: #e74c3c;
+}
+
+.alert-icon.info {
+    color: #f39c12;
+}
+
+.alert-fallback-link {
+    color: #ff6b6b;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
 .alert-box h3 {
     font-size: 1.4rem;
     margin-bottom: 8px;
@@ -2292,6 +2354,18 @@ header.glass-panel:hover {
     }
 }
 
+@keyframes dropdownFade {
+    0% {
+        opacity: 0;
+        transform: translateY(-8px) scale(0.98);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
 /* ==========================================================================
    RESPONSIVE DESIGN Breakpoints
    ========================================================================== */
@@ -2376,11 +2450,11 @@ header.glass-panel:hover {
     }
 
     .nav-menu {
-        position: fixed;
-        top: 88px;
-        left: 4%;
-        width: 92%;
-        max-height: calc(100vh - 105px);
+        position: absolute;
+        top: calc(100% + 12px);
+        left: 0;
+        width: 100%;
+        max-height: calc(100dvh - 100px);
         overflow-y: auto;
         background: rgba(13, 13, 16, 0.96);
         backdrop-filter: blur(24px);
@@ -2388,26 +2462,43 @@ header.glass-panel:hover {
         border: 1px solid var(--glass-border);
         border-radius: var(--border-radius-lg);
         box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
-        padding: 26px 20px;
+        padding: 22px 20px;
         display: none;
         z-index: 999;
     }
 
     .nav-menu.active {
         display: block;
-        animation: scaleCheck 0.3s var(--transition-curve);
+        animation: dropdownFade 0.25s var(--transition-curve);
     }
 
     .nav-list {
         flex-direction: column;
         align-items: center;
-        gap: 18px;
+        gap: 6px;
         width: 100%;
     }
 
     .nav-list li {
         width: 100%;
         text-align: center;
+    }
+
+    .nav-item {
+        display: block;
+        width: 100%;
+        padding: 10px 16px;
+        font-size: 1rem;
+    }
+
+    .nav-item::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .nav-item:hover::after,
+    .nav-item.active::after {
+        width: 40px;
     }
 
     .menu-toggle {
@@ -2427,50 +2518,73 @@ header.glass-panel:hover {
         transform: translateY(-8px) rotate(-45deg);
     }
 
-    /* Hero: dynamic height & stack for tablets/mobile */
+    /* Hero: dynamic stacked layout for tablets/mobile (text -> video -> Hire Me button) */
     .hero-section {
         height: auto;
-        min-height: 100vh;
+        min-height: 100svh;
         max-height: none;
-        padding-top: 100px;
-        padding-bottom: 60px;
+        padding: 112px 24px 44px;
+        justify-content: flex-start;
+        align-items: stretch;
     }
 
-    .hero-container {
-        padding: 0 24px;
-        min-height: auto;
-    }
-
+    .hero-container,
     .hero-panel-left {
-        flex: 0 0 100%;
-        max-width: 100%;
-        padding: 20px 0 30px;
-        text-align: left;
-        z-index: 5;
+        display: contents;
+    }
+
+    .hero-panel-left > * {
+        order: 1;
+    }
+
+    .hero-panel-left > .hero-cta-group {
+        order: 3;
+        margin-top: 40px;
+        justify-content: flex-start;
     }
 
     .hero-desc {
         max-width: 100%;
     }
 
-    /* High specificity override so hero video doesn't cover text on mobile */
-    .hero-loaded .hero-panel-right-video,
+    /* Stack the looping video cleanly between the hero text and Hire Me button */
     .hero-panel-right-video {
-        position: absolute;
-        width: 65%;
-        max-width: 440px;
-        right: -5%;
-        top: 50%;
-        transform: translateY(-50%);
-        opacity: 0.22 !important;
-        z-index: 1;
-        pointer-events: none;
+        order: 2;
+        position: relative;
+        right: auto;
+        top: auto;
+        bottom: auto;
+        width: 100%;
+        max-width: 560px;
+        aspect-ratio: 16 / 10;
+        margin: 24px auto 4px;
+        padding: 0;
+        z-index: 2;
+        -webkit-mask-image:
+            linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
+            linear-gradient(to bottom, transparent 0%, black 14%, black 84%, transparent 100%);
+        -webkit-mask-composite: destination-in;
+        mask-image:
+            linear-gradient(to right, transparent 0%, black 12%, black 88%, transparent 100%),
+            linear-gradient(to bottom, transparent 0%, black 14%, black 84%, transparent 100%);
+        mask-composite: intersect;
+        transform: translateY(20px) scale(0.97);
+        opacity: 0;
+        transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s,
+            transform 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s;
+    }
+
+    .hero-loaded .hero-panel-right-video {
+        opacity: 1;
+        transform: translateY(0) scale(1);
     }
 
     .hero-panel-right-video .hero-video {
-        height: auto;
-        max-height: 90vh;
-        filter: contrast(1.1) brightness(0.9);
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 15%;
+        filter: brightness(1.05) contrast(1.04);
     }
 
     .timeline-columns,
@@ -2550,45 +2664,46 @@ header.glass-panel:hover {
 
     /* Hero adjustments */
     .hero-section {
-        padding-top: 85px;
-        padding-bottom: 40px;
-    }
-
-    .hero-container {
-        padding: 0 18px;
-    }
-
-    .hero-panel-left {
-        padding: 10px 0 20px;
+        padding: 96px 18px 36px;
     }
 
     .script-greeting {
-        font-size: 2.2rem;
-        margin-bottom: -10px;
+        font-size: 2.3rem;
+        margin-left: 0;
+        margin-bottom: -4px;
     }
 
     .hero-name {
-        font-size: clamp(2.3rem, 11vw, 2.9rem);
-        letter-spacing: -0.5px;
-        line-height: 1.15;
-        margin-bottom: 12px;
+        font-size: clamp(3rem, 14vw, 4rem);
+        letter-spacing: 0;
+        line-height: 0.95;
+        margin-bottom: 0;
     }
 
-    .hero-headline {
-        font-size: 1.35rem;
+    .hero-name.accent-text {
         margin-bottom: 14px;
     }
 
-    .hero-desc {
+    .hero-subtitle {
         font-size: 0.95rem;
-        line-height: 1.65;
-        margin-bottom: 24px;
     }
 
-    .hero-cta-group {
+    .hero-subtitle-wrapper {
+        margin-bottom: 12px;
+    }
+
+    .hero-desc {
+        font-size: 0.92rem;
+        line-height: 1.65;
+        margin-top: 8px;
+        margin-bottom: 0;
+    }
+
+    .hero-panel-left > .hero-cta-group {
         flex-direction: column;
         gap: 12px;
         width: 100%;
+        margin-top: 48px;
     }
 
     .hero-cta-group .btn {
@@ -2597,59 +2712,77 @@ header.glass-panel:hover {
         padding: 14px 24px;
     }
 
-    .hero-loaded .hero-panel-right-video,
     .hero-panel-right-video {
-        width: 85%;
-        max-width: 360px;
-        right: -15%;
-        opacity: 0.18 !important;
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        max-height: 360px;
+        margin: 18px auto 0;
+        padding: 0;
     }
 
     /* About Section Mobile Enhancements */
     .about-content,
     .about-details {
-        padding: 28px 18px !important;
+        padding: 28px 18px;
     }
 
-    .about-bio {
-        font-size: 0.95rem;
+    .about-lead {
+        font-size: 1.35rem;
+        margin-bottom: 16px;
+    }
+
+    .about-text {
+        font-size: 0.92rem;
         line-height: 1.65;
+        margin-bottom: 16px;
     }
 
-    .about-stats {
-        gap: 12px;
-        margin-top: 25px;
+    .about-cta-group .btn {
+        width: 100%;
     }
 
-    .stat-item {
-        padding: 16px 12px;
+    .philosophy-list {
+        gap: 20px;
     }
 
-    .stat-num {
-        font-size: 1.85rem;
+    .philosophy-item {
+        gap: 14px;
     }
 
-    .stat-desc {
-        font-size: 0.75rem;
+    .phi-num {
+        font-size: 1.25rem;
     }
 
     /* Timeline Section Mobile */
     .timeline-col {
-        padding: 24px 18px !important;
+        padding: 26px 18px;
     }
 
-    .timeline-heading {
+    .col-title {
         font-size: 1.3rem;
-        margin-bottom: 20px;
+        margin-bottom: 24px;
+        gap: 10px;
+    }
+
+    .timeline-tree {
+        padding-left: 22px;
     }
 
     .timeline-item {
-        padding-left: 20px;
+        margin-bottom: 28px;
     }
 
-    .timeline-badge {
-        font-size: 0.72rem;
+    .timeline-item::before {
+        left: -27px;
+    }
+
+    .time-badge {
+        font-size: 0.7rem;
         padding: 4px 10px;
+    }
+
+    .time-title {
+        font-size: 1.05rem;
     }
 
     /* Skills: Beautiful 2-Column Responsive Layout */
@@ -2713,8 +2846,33 @@ header.glass-panel:hover {
         border-radius: var(--border-radius-md);
     }
 
+    .project-img-wrapper {
+        height: 220px;
+    }
+
+    .project-title-large {
+        font-size: 2.3rem;
+        top: 16px;
+        left: 20px;
+    }
+
+    .glass-device-mockup {
+        width: 190px;
+        height: 120px;
+    }
+
+    .circular-layout {
+        width: 120px;
+        height: 120px;
+    }
+
+    .leaf-layout {
+        width: 112px;
+        height: 112px;
+    }
+
     .project-info {
-        padding: 24px 18px !important;
+        padding: 24px 18px;
     }
 
     .project-title {
@@ -2794,7 +2952,7 @@ header.glass-panel:hover {
     /* Contact Mobile */
     .contact-info-panel,
     .contact-form-panel {
-        padding: 28px 18px !important;
+        padding: 28px 18px;
     }
 
     .panel-subtitle {
@@ -2808,8 +2966,13 @@ header.glass-panel:hover {
     }
 
     .contact-link-item {
-        padding: 12px 14px;
-        gap: 12px;
+        gap: 14px;
+    }
+
+    .link-icon {
+        width: 44px;
+        height: 44px;
+        font-size: 1.05rem;
     }
 
     .contact-link-item .link-value {
@@ -2819,52 +2982,69 @@ header.glass-panel:hover {
 
     .form-row {
         grid-template-columns: 1fr;
-        gap: 16px;
+        gap: 0;
     }
 
     .form-group {
-        gap: 6px;
+        margin-bottom: 24px;
     }
 
-    .form-input {
+    .form-group input,
+    .form-group textarea {
         padding: 13px 16px;
-        font-size: 0.95rem;
+        font-size: 16px;
         border: 1px solid rgba(255, 255, 255, 0.14);
     }
 
-    .btn-submit {
+    .submit-btn {
         width: 100%;
         justify-content: center;
         padding: 14px 24px;
     }
 
     /* Footer Mobile */
-    .footer-section {
+    .main-footer {
         padding: 55px 0 35px;
     }
 
     .footer-container {
+        padding: 0 18px;
         gap: 24px;
+        margin-bottom: 24px;
     }
 
-    .footer-logo .logo-link {
-        font-size: 1.5rem;
+    .footer-left .logo-link {
+        font-size: 1.7rem;
     }
 
     .footer-bio {
         font-size: 0.88rem;
     }
 
+    .footer-nav {
+        gap: 12px 18px;
+    }
+
     .back-to-top {
+        top: -22px;
+        bottom: auto;
         right: 18px;
-        bottom: 20px;
         width: 44px;
         height: 44px;
     }
 
+    .modal-backdrop {
+        padding: 16px;
+    }
+
+    .alert-box {
+        padding: 32px 22px;
+    }
+
     .modal-container {
         height: 92vh;
-        width: 95%;
+        height: 92dvh;
+        width: 100%;
     }
 
     .control-btn {

@@ -5,6 +5,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Initialize all modules
     initHeroEntrance();
+    initHeroVideo();
     initCustomCursor();
     initMobileNav();
     initScrollEffects();
@@ -26,24 +27,75 @@ function initHeroEntrance() {
     });
 }
 
-const cursor = document.querySelector(".glass-cursor");
+/* ==========================================================================
+   0.5. HERO VIDEO LOOP & MOBILE AUTOPLAY RELIABILITY
+   ========================================================================== */
+function initHeroVideo() {
+    const video = document.getElementById('hero-video');
+    if (!video) return;
 
-document.addEventListener("mousemove", (e) => {
-    cursor.style.left = e.clientX + "px";
-    cursor.style.top = e.clientY + "px";
-});
+    video.muted = true;
+    video.defaultMuted = true;
+    video.loop = true;
+    video.playsInline = true;
+    video.setAttribute('muted', '');
+    video.setAttribute('playsinline', '');
+    video.setAttribute('loop', '');
+
+    const tryPlay = () => {
+        const playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {
+                // Mobile browsers may defer autoplay until first user interaction
+                const resumeOnGesture = () => {
+                    video.play().catch(() => {});
+                };
+                document.addEventListener('touchstart', resumeOnGesture, { once: true, passive: true });
+                document.addEventListener('click', resumeOnGesture, { once: true });
+                document.addEventListener('scroll', resumeOnGesture, { once: true, passive: true });
+            });
+        }
+    };
+
+    // Fallback loop handler for mobile browsers that occasionally ignore loop attr
+    video.addEventListener('ended', () => {
+        video.currentTime = 0;
+        video.play().catch(() => {});
+    });
+
+    // Resume smoothly when returning to the tab on mobile/desktop
+    document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && video.paused) {
+            video.play().catch(() => {});
+        }
+    });
+
+    if (video.readyState >= 2) {
+        tryPlay();
+    } else {
+        video.addEventListener('canplay', tryPlay, { once: true });
+        tryPlay();
+    }
+}
 
 /* ==========================================================================
    1. CUSTOM GLASS CURSOR
    ========================================================================== */
 function initCustomCursor() {
+    const cursor = document.querySelector('.glass-cursor');
     if (!cursor) return;
 
-    // Hide on touch devices
-    if (window.matchMedia("(pointer: coarse)").matches) {
-        cursor.style.display = "none";
+    // Only enable on devices with a precise hover pointer (desktop mice)
+    if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        cursor.style.display = 'none';
         return;
     }
+
+    document.addEventListener('mousemove', (e) => {
+        cursor.style.left = e.clientX + 'px';
+        cursor.style.top = e.clientY + 'px';
+        cursor.style.opacity = '1';
+    });
 
     // Show cursor once mouse enters viewport
     document.addEventListener('mouseenter', () => {
@@ -75,18 +127,24 @@ function initMobileNav() {
 
     if (!toggle || !menu) return;
 
+    const closeMenu = () => {
+        toggle.classList.remove('active');
+        menu.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+    };
+
     toggle.addEventListener('click', (e) => {
         e.stopPropagation();
-        toggle.classList.toggle('active');
-        menu.classList.toggle('active');
+        const isOpen = toggle.classList.toggle('active');
+        menu.classList.toggle('active', isOpen);
+        toggle.setAttribute('aria-expanded', String(isOpen));
     });
 
     // Close menu when clicking any link inside the menu
     const menuLinks = menu.querySelectorAll('a');
     menuLinks.forEach(item => {
         item.addEventListener('click', () => {
-            toggle.classList.remove('active');
-            menu.classList.remove('active');
+            closeMenu();
 
             // Set active class visually if it is a nav-item
             if (item.classList.contains('nav-item')) {
@@ -98,9 +156,22 @@ function initMobileNav() {
 
     // Close menu when clicking anywhere else
     document.addEventListener('click', (e) => {
-        if (!menu.contains(e.target) && e.target !== toggle) {
-            toggle.classList.remove('active');
-            menu.classList.remove('active');
+        if (!menu.contains(e.target) && !toggle.contains(e.target)) {
+            closeMenu();
+        }
+    });
+
+    // Close on Escape key
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && menu.classList.contains('active')) {
+            closeMenu();
+        }
+    });
+
+    // Reset mobile menu when resizing back to desktop
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 900 && menu.classList.contains('active')) {
+            closeMenu();
         }
     });
 }
@@ -113,47 +184,85 @@ function initScrollEffects() {
     const navItems = document.querySelectorAll('.nav-item');
     const sections = document.querySelectorAll('section');
 
-    // 4.1. Reveal elements on viewport entrance
+    let skillsAnimated = false;
+
+    const activateElement = (el) => {
+        el.classList.add('active');
+        if (!skillsAnimated && (el.id === 'skills' || el.querySelector('.bar-circle'))) {
+            skillsAnimated = true;
+            animateSkillsCircles();
+        }
+    };
+
+    // 4.1. Reveal elements on viewport entrance (mobile-friendly low threshold)
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-
-                // If it is the skills section, animate the circular progress bars
-                if (entry.target.id === 'skills' || entry.target.querySelector('.bar-circle')) {
-                    animateSkillsCircles();
-                }
-
-                // Keep observing once activated so they stay visible
+                activateElement(entry.target);
                 revealObserver.unobserve(entry.target);
             }
         });
     }, {
-        threshold: 0.15, // Trigger when 15% is visible
-        rootMargin: '0px 0px -50px 0px'
+        threshold: 0.05,
+        rootMargin: '0px 0px -15px 0px'
     });
 
     reveals.forEach(el => revealObserver.observe(el));
 
-    // 4.2. Active nav item indicator on scroll
-    const navObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                const id = entry.target.getAttribute('id');
-                navItems.forEach(item => {
-                    item.classList.remove('active');
-                    if (item.getAttribute('href') === `#${id}`) {
-                        item.classList.add('active');
-                    }
-                });
+    // Fallback: reveal any element already visible/passed on load or fast mobile scroll
+    const checkVisibleReveals = () => {
+        const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+        reveals.forEach(el => {
+            if (el.classList.contains('active')) return;
+            const rect = el.getBoundingClientRect();
+            if (rect.top < viewportHeight - 10) {
+                activateElement(el);
+                revealObserver.unobserve(el);
             }
         });
-    }, {
-        threshold: 0.3, // Trigger when 30% of the section is visible
-        rootMargin: '-50px 0px -50px 0px' // Offset for the fixed header
-    });
+    };
 
-    sections.forEach(sec => navObserver.observe(sec));
+    // 4.2. Active nav item indicator on scroll (works for tall stacked mobile sections)
+    let scrollTicking = false;
+    const updateActiveNav = () => {
+        const scrollPos = window.scrollY + Math.min(window.innerHeight * 0.35, 220);
+        let currentId = sections[0]?.getAttribute('id') || '';
+
+        sections.forEach(sec => {
+            if (sec.offsetTop <= scrollPos) {
+                currentId = sec.getAttribute('id');
+            }
+        });
+
+        // Ensure Contact highlights at the very bottom of the page
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
+            const lastSec = sections[sections.length - 1];
+            if (lastSec) currentId = lastSec.getAttribute('id');
+        }
+
+        navItems.forEach(item => {
+            item.classList.toggle('active', item.getAttribute('href') === `#${currentId}`);
+        });
+    };
+
+    const onScroll = () => {
+        if (!scrollTicking) {
+            window.requestAnimationFrame(() => {
+                checkVisibleReveals();
+                updateActiveNav();
+                scrollTicking = false;
+            });
+            scrollTicking = true;
+        }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('load', () => {
+        checkVisibleReveals();
+        updateActiveNav();
+    });
+    checkVisibleReveals();
+    updateActiveNav();
 
     // 4.3. Animate Skill Progress Rings
     function animateSkillsCircles() {
@@ -165,7 +274,8 @@ function initScrollEffects() {
 
             // Calculate offset stroke
             const offset = circumference - (percent / 100) * circumference;
-            circle.style.strokeDashoffset = offset;
+            circle.style.strokeDasharray = `${circumference}`;
+            circle.style.strokeDashoffset = `${offset}`;
         });
     }
 }
@@ -181,8 +291,12 @@ function initTechStackHover() {
 
     if (!displayBox || !nameEl || !descEl) return;
 
+    const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
     techCards.forEach(card => {
         const showDetails = () => {
+            if (card.classList.contains('active-tech')) return;
+
             const name = card.getAttribute('data-name');
             const desc = card.getAttribute('data-desc');
 
@@ -202,8 +316,10 @@ function initTechStackHover() {
             }, 150);
         };
 
-        card.addEventListener('mouseenter', showDetails);
-        card.addEventListener('click', showDetails); // Touch support
+        if (supportsHover) {
+            card.addEventListener('mouseenter', showDetails);
+        }
+        card.addEventListener('click', showDetails); // Touch & keyboard click support
     });
 }
 
@@ -490,21 +606,70 @@ function initProjectModals() {
 }
 
 /* ==========================================================================
-   8. CONTACT FORM VALIDATIONS & FEEDBACK DIALOG
+   8. CONTACT FORM VALIDATIONS, REAL EMAIL DELIVERY & FEEDBACK DIALOG
    ========================================================================== */
+const CONTACT_EMAIL = '4vadhootgurav@gmail.com';
+const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+
 function initContactForm() {
     const form = document.getElementById('contact-form');
     const alertModal = document.getElementById('alert-modal');
     const alertClose = document.getElementById('alert-close');
+    const alertIcon = document.getElementById('alert-icon');
+    const alertTitle = document.getElementById('alert-title');
+    const alertMessage = document.getElementById('alert-message');
+    const submitBtn = document.getElementById('submit-btn');
 
     if (!form || !alertModal || !alertClose) return;
 
+    const defaultBtnHTML = submitBtn ? submitBtn.innerHTML : '';
+
     const fields = [
         { el: document.getElementById('user-name'), validator: val => val.trim().length > 1 },
-        { el: document.getElementById('user-email'), validator: val => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) },
+        { el: document.getElementById('user-email'), validator: val => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val.trim()) },
         { el: document.getElementById('form-subject'), validator: val => val.trim().length > 2 },
         { el: document.getElementById('form-message'), validator: val => val.trim().length > 5 }
     ];
+
+    function showAlert(type, title, messageText, mailtoHref = '') {
+        if (alertIcon) {
+            alertIcon.className = 'alert-icon';
+            if (type === 'error') {
+                alertIcon.classList.add('error');
+                alertIcon.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i>';
+            } else if (type === 'info') {
+                alertIcon.classList.add('info');
+                alertIcon.innerHTML = '<i class="fa-solid fa-envelope-circle-check"></i>';
+            } else {
+                alertIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            }
+        }
+
+        if (alertTitle) alertTitle.textContent = title;
+        if (alertMessage) {
+            alertMessage.textContent = messageText;
+            if (mailtoHref) {
+                const br = document.createElement('br');
+                const link = document.createElement('a');
+                link.href = mailtoHref;
+                link.className = 'alert-fallback-link';
+                link.textContent = `Email ${CONTACT_EMAIL} directly`;
+                alertMessage.appendChild(document.createTextNode(' '));
+                alertMessage.appendChild(br);
+                alertMessage.appendChild(link);
+            }
+        }
+
+        alertModal.classList.add('active');
+        alertModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeAlert() {
+        alertModal.classList.remove('active');
+        alertModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+    }
 
     // Real-time validations on focus out
     fields.forEach(field => {
@@ -522,6 +687,7 @@ function initContactForm() {
     });
 
     function validateField(field) {
+        if (!field.el) return true;
         const parent = field.el.parentElement;
         const isValid = field.validator(field.el.value);
 
@@ -533,7 +699,7 @@ function initContactForm() {
         return isValid;
     }
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
         e.preventDefault();
 
         // Validate all fields
@@ -543,36 +709,100 @@ function initContactForm() {
             if (!isValid) isFormValid = false;
         });
 
-        if (isFormValid) {
-            // Form is successfully validated, trigger mock submission success
-            alertModal.classList.add('active');
-            alertModal.setAttribute('aria-hidden', 'false');
+        if (!isFormValid) return;
 
-            // Prevent body scroll
-            document.body.style.overflow = 'hidden';
-
-            // Reset form
+        // Honeypot spam check
+        const honeyField = form.querySelector('input[name="_honey"]');
+        if (honeyField && honeyField.value.trim() !== '') {
             form.reset();
+            showAlert('success', 'Message Sent!', 'Thank you for reaching out. Avadhoot Gurav will get back to you shortly.');
+            return;
+        }
 
-            // Remove any leftover class states
-            fields.forEach(field => {
-                field.el.parentElement.classList.remove('invalid');
+        const nameVal = document.getElementById('user-name').value.trim();
+        const emailVal = document.getElementById('user-email').value.trim();
+        const subjectVal = document.getElementById('form-subject').value.trim();
+        const messageVal = document.getElementById('form-message').value.trim();
+
+        const mailtoFallback = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subjectVal)}&body=${encodeURIComponent(`Name: ${nameVal}\nEmail: ${emailVal}\n\n${messageVal}`)}`;
+
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>Sending...</span> <i class="fa-solid fa-spinner fa-spin"></i>';
+        }
+
+        try {
+            const response = await fetch(FORMSUBMIT_ENDPOINT, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    name: nameVal,
+                    email: emailVal,
+                    subject: subjectVal,
+                    message: messageVal,
+                    _subject: `Portfolio Message: ${subjectVal}`,
+                    _replyto: emailVal,
+                    _template: 'table',
+                    _captcha: 'false',
+                    _honey: ''
+                })
             });
+
+            const data = await response.json().catch(() => ({}));
+            const isSuccess = response.ok && (data.success === true || data.success === 'true');
+            const needsActivation = typeof data.message === 'string' && data.message.toLowerCase().includes('activat');
+
+            if (isSuccess) {
+                form.reset();
+                fields.forEach(field => field.el?.parentElement.classList.remove('invalid'));
+                showAlert(
+                    'success',
+                    'Message Sent!',
+                    'Thank you for reaching out. Avadhoot Gurav has received your message and will reply shortly.'
+                );
+            } else if (needsActivation) {
+                showAlert(
+                    'info',
+                    'One-Time Setup Required',
+                    'A confirmation email was sent to the site owner to activate this contact form. Please check the inbox (and spam folder) and click Activate.',
+                    mailtoFallback
+                );
+            } else {
+                showAlert(
+                    'error',
+                    'Message Could Not Be Sent',
+                    'There was a problem delivering your message right now. Please try again or email directly:',
+                    mailtoFallback
+                );
+            }
+        } catch (err) {
+            showAlert(
+                'error',
+                'Connection Error',
+                'Unable to send your message right now. Please check your connection or email directly:',
+                mailtoFallback
+            );
+        } finally {
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = defaultBtnHTML;
+            }
         }
     });
 
-    // Close success dialogue
-    alertClose.addEventListener('click', () => {
-        alertModal.classList.remove('active');
-        alertModal.setAttribute('aria-hidden', 'true');
-        document.body.style.overflow = '';
-    });
+    // Close feedback dialog
+    alertClose.addEventListener('click', closeAlert);
 
     alertModal.addEventListener('click', (e) => {
-        if (e.target === alertModal) {
-            alertModal.classList.remove('active');
-            alertModal.setAttribute('aria-hidden', 'true');
-            document.body.style.overflow = '';
+        if (e.target === alertModal) closeAlert();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && alertModal.classList.contains('active')) {
+            closeAlert();
         }
     });
 }
